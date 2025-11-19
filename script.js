@@ -99,6 +99,13 @@ function crearTarjetas(filosofos) {
             habilidades.append(cajaHabilidad);
         }
 
+        // Añadimos botón de eliminar
+        let botonEliminar = document.createElement('div');
+        botonEliminar.innerHTML = '&#x2716;';
+        botonEliminar.classList.add('botonEliminar');
+        botonEliminar.addEventListener('click', eliminarTarjeta);
+        tarjeta.append(botonEliminar);
+
         // Añadimos tarjeta creada al contenedor de tarjetas
         let contenedor = document.querySelector('.cards-container');
         contenedor.append(tarjeta);
@@ -106,6 +113,7 @@ function crearTarjetas(filosofos) {
 }
 
 function eliminarTarjeta() {
+    this.parentElement.remove();
 }
 
 function ordenarNombreAZ() {
