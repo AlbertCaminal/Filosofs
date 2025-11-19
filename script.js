@@ -5,6 +5,11 @@ window.onload = () => {
     // Crear handlers para los botones de control
     let botonCrearTarjeta = document.querySelector('.create-btn');
     botonCrearTarjeta.addEventListener('click',crearNuevaTarjeta);
+    
+    // Listeners para los botones de ordenación
+    let botonesOrdenar = document.querySelectorAll('.sort-btn');
+    botonesOrdenar[0].addEventListener('click', ordenarNombreAZ);
+    botonesOrdenar[1].addEventListener('click', ordenarNombreZA);
 }
 
 function crearTarjetas(filosofos) {
@@ -125,14 +130,27 @@ function ordenarNombreAZ() {
     });
 
     // Eliminar totes les targetes de l'array 'tarjeta'
-    // Completar codi
+    tarjetas.forEach(tarjeta => tarjeta.remove());
 
     // Afegir 'tarjetasOrdenadas' al contenidor de cards
     let contenedor = document.querySelector('.cards-container');
-    // Completar codi
+    tarjetasOrdenadas.forEach(tarjeta => contenedor.append(tarjeta));
 }
 
 function ordenarNombreZA() {
+    let tarjetas = Array.from(document.querySelectorAll('.card'));
+    let tarjetasOrdenadas = tarjetas.sort((tarjetaA, tarjetaB) => {
+        let nombre1 = tarjetaA.querySelector('h3').innerHTML;
+        let nombre2 = tarjetaB.querySelector('h3').innerHTML;
+        return nombre2.localeCompare(nombre1);
+    });
+
+    // Eliminar totes les targetes de l'array 'tarjeta'
+    tarjetas.forEach(tarjeta => tarjeta.remove());
+
+    // Afegir 'tarjetasOrdenadas' al contenidor de cards
+    let contenedor = document.querySelector('.cards-container');
+    tarjetasOrdenadas.forEach(tarjeta => contenedor.append(tarjeta));
 }
 
 function crearNuevaTarjeta(event) {
