@@ -142,9 +142,21 @@ function crearNuevaTarjeta(event) {
     nuevoFilosofo.imagen = document.querySelector('.create-card-form .foto').value;
     nuevoFilosofo.pais = {};
     nuevoFilosofo.pais.nombre = document.querySelector('.create-card-form .pais').value;
-    // Completar la función
+    nuevoFilosofo.pais.bandera = document.querySelector('.create-card-form .bandera').value;
+    nuevoFilosofo.corriente = document.querySelector('.create-card-form .corriente').value;
+    nuevoFilosofo.arma = document.querySelector('.create-card-form .arma').value;
+    
+    nuevoFilosofo.habilidades = [];
+    let habilidadesInputs = document.querySelectorAll('.create-card-form .skills');
+    let nombresHabilidades = ['Sabiduría', 'Oratoria', 'Lógica', 'Innovación'];
+    habilidadesInputs.forEach((input, index) => {
+        nuevoFilosofo.habilidades.push({
+            habilidad: nombresHabilidades[index],
+            nivel: parseInt(input.value)
+        });
+    });
 
-    // crearTarjetas(nuevoFilosofo);
+    crearTarjetas([nuevoFilosofo]);
 }
 
 function parsearTarjetas(tarjetas){
