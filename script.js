@@ -10,6 +10,12 @@ window.onload = () => {
     let botonesOrdenar = document.querySelectorAll('.sort-btn');
     botonesOrdenar[0].addEventListener('click', ordenarNombreAZ);
     botonesOrdenar[1].addEventListener('click', ordenarNombreZA);
+    
+    // Listeners para guardar y cargar tarjetas
+    let botonGuardar = document.querySelector('.save-btn');
+    botonGuardar.addEventListener('click', guardarTarjetas);
+    let botonCargar = document.querySelector('.load-btn');
+    botonCargar.addEventListener('click', cargarTarjetas);
 }
 
 function crearTarjetas(filosofos) {
@@ -184,12 +190,20 @@ function parsearTarjetas(tarjetas){
         filosofo.nombre = tarjeta.querySelector('.nombre').innerHTML;
         filosofo.imagen = tarjeta.querySelector('.photo').src;
         filosofo.pais = {};
-        // Completar funció
+        filosofo.pais.nombre = tarjeta.querySelector('.pais').textContent.trim();
+        filosofo.pais.bandera = tarjeta.querySelector('.info-pais img').src;
+        filosofo.corriente = tarjeta.querySelector('.corriente').textContent;
+        filosofo.arma = tarjeta.querySelector('.arma').textContent;
         
+        filosofo.habilidades = [];
         let habilidades = tarjeta.querySelectorAll('.skill');
         for (let habilidad of habilidades){
             let habilidadParaGuardar = {};
-            // Completar funció
+            habilidadParaGuardar.habilidad = habilidad.querySelector('.skill-name').textContent;
+            let nivelWidth = habilidad.querySelector('.level').style.width;
+            let nivelPorcentaje = parseInt(nivelWidth.replace('%', ''));
+            habilidadParaGuardar.nivel = nivelPorcentaje / 25;
+            filosofo.habilidades.push(habilidadParaGuardar);
         }
         filosofosParseados.push(filosofo);
     }
@@ -203,6 +217,13 @@ function guardarTarjetas(){
 
 
 function cargarTarjetas() {
+    let tarjetasGuardadas = localStorage.getItem('tarjetas');
+    if (tarjetasGuardadas) {
+        let filosofosCargados = JSON.parse(tarjetasGuardadas);
+        let contenedor = document.querySelector('.cards-container');
+        contenedor.innerHTML = '';
+        crearTarjetas(filosofosCargados);
+    }
 }
 
 const filosofos = [
